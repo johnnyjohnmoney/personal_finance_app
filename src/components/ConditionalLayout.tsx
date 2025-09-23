@@ -13,9 +13,8 @@ export function ConditionalLayout({ children }: ConditionalLayoutProps) {
   const { data: session, status } = useSession();
   const pathname = usePathname();
 
-  // Show plain layout for landing page and auth pages
-  const isPublicRoute =
-    pathname === "/landing" || pathname.startsWith("/auth") || pathname === "/";
+  // Show plain layout for landing page and auth pages only
+  const isPublicRoute = pathname === "/landing" || pathname.startsWith("/auth");
 
   if (isPublicRoute) {
     return <>{children}</>;
